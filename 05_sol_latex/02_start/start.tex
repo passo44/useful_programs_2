@@ -1,0 +1,215 @@
+% Compile this document with pdfLaTeX (twice for references and links).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage{graphicx}
+\usepackage{animate}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage[normalem]{ulem}
+\usepackage{fancyvrb}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcount\animationframe
+\newif\ifanimationfiles
+\newcommand{\safeimage}[3]{%
+  \IfFileExists{#1}{%
+    \includegraphics[width=#2]{#1}%
+  }{%
+    \framebox[#2][c]{%
+      \parbox[c][#3][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}{%
+        \centering\small Brak pliku graficznego%
+      }%
+    }%
+  }%
+}
+\newcommand{\safeanimation}[5]{%
+  \animationfilestrue
+  \animationframe=#3\relax
+  \loop
+    \IfFileExists{#1\the\animationframe.png}{}{%
+      \animationfilesfalse
+    }%
+    \ifnum\animationframe<#4
+      \advance\animationframe by 1
+  \repeat
+  \ifanimationfiles
+    \animategraphics[autoplay,loop,width=#2]{8}{#1}{#3}{#4}%
+  \else
+    \safeimage{#1#3.png}{#2}{#5}%
+  \fi
+}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[c]{0.49\textwidth}
+  \safeimage{latex_assets/internetia_2.png}{7.6cm}{1.8cm}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\textwidth}
+  \hfill
+  \safeanimation{latex_assets/carrier_banner2-}{3cm}{0}{2}{2.3cm}
+  \hfill
+  \safeimage{latex_assets/n_1055.png}{3cm}{1.9cm}
+\end{minipage}
+
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|Y|Y|}
+\hline
+\textbf{\texttt{n e t i a}}\newline\textit{krok przed myślą}
+  & AKTUALNOŚCI i WYDARZENIA\\
+\hline
+\multicolumn{2}{|l|}{\textbf{Jesteś w:} Strona główna \(\mathbin{\triangleright}\)
+  Usługi internetowe \(\mathbin{\triangleright}\) Aktualności}\\
+\hline
+\end{tabularx}
+
+\section*{\small\texttt{[ netia.pl ] --- USŁUGI INTERNETOWE --- [ NOWOŚĆ: PRZEKAZ ]}}
+\subsection*{\texttt{[ Przekaz ]}}
+
+\noindent
+\begin{minipage}[t]{0.68\textwidth}
+\textbf{jeden z naszych klientów opowiada:}
+\begin{Verbatim}[fontsize=\small]
+"no, Panie, żebym ja jeszcze za myśli abonament płacił"
+Pan Józef K. tłumaczy działanie najnowszej usługi
+następująco: "[przekaz] myśli.. pan sobie myśli, że
+pan dzwoni. ...a ja myślę, że odbieram"
+\end{Verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\textwidth}
+  \raggedleft
+  \safeimage{latex_assets/kurs_mini.png}{3.8cm}{1cm}
+\end{minipage}
+
+\begin{center}
+  \safeanimation{latex_assets/dlugi_pasek-}{\textwidth}{0}{12}{0.6cm}
+\end{center}
+
+\noindent
+\begin{minipage}[t]{0.61\textwidth}
+\textbf{Co wyróżnia naszą ofertę?}\\
+Oferujemy usługę przekazu opartą na wyjątkowych w skali całego rynku,
+bardzo atrakcyjnych warunkach:
+\begin{itemize}
+  \item naliczanie sekundowe
+  \item przekaz myśli jest też na połączenia komórkowe również
+  \item zasięg za granice nie.. nie, bo za granicą jest diabeł
+  \item internet w takiej usłudze? jest. tylko lepiej w nocy.\\
+        bo wtedy ludzie śpiom i mniej ludzi myśli.. i nie ma zakłóceń
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+  \raggedleft
+  \safeimage{latex_assets/kontakt_z_konsultantem.jpg}{5.5cm}{4cm}
+\end{minipage}
+
+\begin{center}
+  \safeanimation{latex_assets/dlugi_pasek-}{\textwidth}{0}{12}{0.6cm}
+\end{center}
+
+\section*{\texttt{[ Parametry Techniczne Usługi ]}}
+
+\subsection*{Cennik i warunki darmowe}
+Wszystkie myśli w naszej sieci przesyłane są bez naliczania abonamentu.
+Klient Józef K. potwierdza: \emph{żebym ja jeszcze za myśli abonament
+płacił?} Usługa jest darmowa zupełnie, a rozliczenia opierają się na
+innowacyjnej zasadzie: pan myśli, że płaci ratę, a my myślimy, że księgujemy.
+
+\subsection*{Instrukcja uruchomienia Przekazu krok po kroku}
+\begin{enumerate}
+  \item Skoncentruj się i pomyśl o osobie, z którą chcesz nawiązać kontakt,
+  \item Wyślij impuls telepatyczny za pośrednictwem infrastruktury Netii,
+  \item Poczekaj na zwrotne potwierdzenie odbioru myśli.
+\end{enumerate}
+
+\subsection*{Specyfikacja techniczna i ograniczenia}
+\begin{itemize}
+  \item[\(\boxtimes\)] Pełna aktywacja telepatyczna w standardzie
+  \item[\(\boxtimes\)] Naliczanie sekundowe na numery stacjonarne i komórkowe
+  \item[\(\square\)] \sout{Zasięg międzynarodowy}
+\end{itemize}
+
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|Y|Y|Y|}
+\hline
+\textbf{Godziny świadczenia} & \textbf{Poziom zakłóceń}
+  & \textbf{Przepustowość myśli}\\
+\hline
+Dzień (06:00 - 22:00) & Wysoki (ludzie myślą) & Średnia\\
+\hline
+Noc (22:00 - 06:00) & Brak (ludzie śpiom) & \textbf{Maksymalna}\\
+\hline
+\end{tabularx}
+
+Aby sprawdzić status swojego Przekazu, przetestuj
+\href{http://colab.research.google.com}{Google Colab} lub uruchom poniższy
+skrypt diagnostyczny w języku Python:
+
+\begin{Verbatim}[fontsize=\small,frame=single]
+def sprawdz_zaklocenia(godzina):
+    # Ludzie śpiom i mniej ludzi myśli w nocy
+    if godzina >= 22 or godzina < 6:
+        return "Brak zakłóceń. Internet działa doskonale telepatycznie."
+    else:
+        return "Wysokie zakłócenia. Za dużo ludzi myśli!"
+
+print(sprawdz_zaklocenia(23))
+\end{Verbatim}
+
+Wzory matematyczne opisujące propagację fal myślowych w przestrzeni Netii:
+
+Prędkość myśli w nocy określa prosty wzór inline \(E=mc^2\).
+
+Opór mentalny populacji wyrażamy jako
+\(\Omega_{\text{mental}} = 0\), gdy wszyscy śpią.
+
+Częstotliwość połączenia telepatycznego wynosi \(f = \infty\) dla darmowych
+pakietów.
+
+\medskip
+\textbf{Zaawansowane równania wielowierszowe i macierz przesyłu Przekazu
+(Display Math):}
+\[
+\sum_{i=1}^{n} M_i = 0 \quad (\text{dla t} \ge \text{22:00})
+\]
+\[
+A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}
+\]
+\[
+\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}
+\]
+
+Poniżej znajduje się wizualny wykres efektywności Przekazu wygenerowany z
+naszych centrali:
+
+\begin{figure}[htbp]
+  \centering
+  \safeimage{latex_assets/wykres.png}{0.8\textwidth}{5cm}
+  \caption*{Wykres działania Przekazu w nocy}
+\end{figure}
+
+\begin{center}
+  \rule{\textwidth}{0.4pt}
+\end{center}
+
+\begin{center}
+  \emph{Dziękujemy bardzo za rozmowę. Niech Pan myśli o nas. Do zobaczenia.}
+\end{center}
+
+\end{document}
+
+
+
