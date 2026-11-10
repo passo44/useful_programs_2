@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.35cm,top=1.25cm,bottom=1.25cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\definecolor{navy}{HTML}{14243A}
+\definecolor{gold}{HTML}{D6A84F}
+\definecolor{ink}{HTML}{283342}
+\definecolor{muted}{HTML}{617080}
+\definecolor{pale}{HTML}{F1F4F7}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlist[itemize]{leftmargin=1.15em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0pt}{}[\vspace{-3pt}\color{gold}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+\newcommand{\role}[3]{%
+  \textbf{\color{ink}#1}\hfill{\small\color{muted}#2}\\[-1pt]
+  {\small\itshape\color{muted}#3}\par
+}
+
+\begin{document}
+
+\colorbox{navy}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{8pt}
+    {\fontsize{25}{28}\selectfont\bfseries\color{white}DONALD J. TRUMP}\par
+    \vspace{2pt}
+    {\large\color{gold}\bfseries HOUSEKEEPER \textbar{} MAID}\par
+    \vspace{5pt}
+    {\small\color{white}New York, NY \quad\textbar\quad
+    \href{mailto:donald.candidate@example.com}{donald.candidate@example.com}
+    \quad\textbar\quad (212) 555-0100}\par
+    \vspace{8pt}
+  }%
+}
+
+\vspace{5pt}
+{\small\itshape\color{muted}A satirical, fictionalized CV. Employment history, awards, and contact details below are invented.}
+
+\section*{PROFILE}
+An exceptionally driven housekeeping professional with a huge eye for detail and a record of making every room look absolutely first-class. I set the bar very high, build strong teams, and deliver guest-ready results---beautifully, efficiently, and on schedule. When it comes to spotless, nobody does it better.
+
+\begin{minipage}[t]{0.64\textwidth}
+\section*{EXPERIENCE}
+\role{Head of Household Operations}{2017--Present}{Private Residence, New York, NY \textnormal{(fictionalized)}}
+\begin{itemize}
+  \item Lead daily cleaning and room-readiness routines across a large private residence.
+  \item Set clear standards for dusting, floor care, linen changes, bathrooms, and final inspections.
+  \item Coordinate supplies and schedules so the team is always prepared---never caught short.
+\end{itemize}
+
+\vspace{3pt}
+\role{Guest-Ready Standards Supervisor}{2004--2016}{Grand Landmark Hotel, New York, NY \textnormal{(fictional)}}
+\begin{itemize}
+  \item Supervised housekeeping teams preparing suites for high-profile guests and tight turnarounds.
+  \item Introduced room-by-room checklists that improved consistency and reduced missed details.
+  \item Resolved guest requests with discretion, speed, and a focus on excellent service.
+\end{itemize}
+
+\section*{SELECTED ACHIEVEMENTS}
+\begin{itemize}
+  \item Raised room-inspection scores to a record-setting 98\% in a fictional annual review.
+  \item Recognized with the \emph{Golden Mop for Outstanding Shine} (fictional award, 2024).
+  \item Built a practical restocking system that kept essential cleaning supplies ready to go.
+\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\colorbox{pale}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \section*{CORE SKILLS}
+    \small
+    \begin{itemize}
+      \item Deep cleaning \& sanitizing
+      \item Laundry, ironing \& linen care
+      \item Dusting, vacuuming \& floor care
+      \item Room setup \& presentation
+      \item Inventory \& supply management
+      \item Team leadership \& checklists
+      \item Discretion \& guest service
+    \end{itemize}
+  }%
+}
+
+\section*{EDUCATION}
+\textbf{\small Household Operations Certificate}\\
+{\small Trump Institute of Household Excellence \textnormal{(fictional)}}\\[-1pt]
+{\small\color{muted}New York, 2000}
+
+\section*{WORK STYLE}
+\small
+{\bfseries\color{ink}High standards.}\\
+Every surface gets attention. No shortcuts.
+
+\vspace{5pt}
+{\bfseries\color{ink}Big results.}\\
+A welcoming, polished home---the best.
+
+\section*{AVAILABILITY}
+\small
+Full-time; flexible schedule, including weekends and holidays.
+\end{minipage}
+
+\vfill
+{\footnotesize\color{muted}References available upon request \hfill Prepared as a creative-writing exercise}
+
+\end{document}
