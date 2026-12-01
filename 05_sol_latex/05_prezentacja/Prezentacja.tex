@@ -1,0 +1,220 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\usetheme{Madrid}
+\definecolor{navy}{HTML}{12304A}
+\definecolor{teal}{HTML}{087E8B}
+\definecolor{coral}{HTML}{E76F51}
+\definecolor{mist}{HTML}{EAF2F5}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{frametitle}{fg=navy,bg=mist}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{fg=navy,bg=mist}
+\setbeamercolor{block title alerted}{fg=white,bg=coral}
+\setbeamercolor{block body alerted}{fg=navy,bg=coral!9}
+\setbeamercolor{block title example}{fg=white,bg=teal}
+\setbeamercolor{block body example}{fg=navy,bg=teal!8}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize item}{\color{teal}\small$\bullet$}
+
+\title[Algorytm Dijkstry]{Najkrótsza droga, pewny wybór}
+\subtitle{Algorytm Dijkstry od intuicji do złożoności}
+\author{Prezentacja edukacyjna}
+\institute{Prezentacja \LaTeX{} Beamer}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{Plan prezentacji}
+  \tableofcontents
+\end{frame}
+
+\section{Model problemu}
+\begin{frame}
+  \frametitle{Problem najkrótszej ścieżki}
+  \begin{block}{Dane}
+    Graf $G=(V,E)$, wierzchołek startowy $s$ oraz nieujemna waga
+    każdej krawędzi: $w:E\to\mathbb{R}_{\geq 0}$.
+  \end{block}
+  \vspace{0.25em}
+  Szukamy najmniejszego kosztu przejścia z $s$ do każdego osiągalnego $v$:
+  \[
+    \delta(s,v)=\min_{P:s\leadsto v}\;\sum_{e\in P}w(e).
+  \]
+  \begin{itemize}
+    \item Graf może być skierowany lub nieskierowany.
+    \item Wagi opisują np. odległość, czas albo koszt.
+    \item Wynikiem są odległości i poprzednicy odtwarzający trasy.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Mały graf, konkretna trasa}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.62\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{assets/graf-dijkstry.png}
+    \column{0.35\textwidth}
+      \begin{exampleblock}{Jak czytać rysunek?}
+        Wierzchołek $A$ jest źródłem. Liczby przy krawędziach to ich
+        nieujemne wagi; turkusowa trasa jest najkrótszą drogą do $E$.
+      \end{exampleblock}
+      \small
+      Dla tego przykładu algorytm wyznaczy
+      \[
+        d(E)=1+2+1+3=7.
+      \]
+  \end{columns}
+\end{frame}
+
+\section{Pomysł algorytmu}
+\begin{frame}
+  \frametitle{Strategia zachłanna}
+  \begin{block}{Kluczowa intuicja}
+    Zawsze wybierz nieodwiedzony wierzchołek o najmniejszej znanej
+    odległości. Przy nieujemnych wagach jego odległość jest już ostateczna.
+  \end{block}
+  \vspace{0.3em}
+  \textbf{Powtarzana procedura:}
+  \begin{enumerate}
+    \item Ustaw $d(s)=0$, a pozostałe odległości na $\infty$.
+    \item Wybierz wierzchołek $u$ o najmniejszym tymczasowym $d(u)$.
+    \item Zatwierdź $u$ i spróbuj poprawić odległości jego sąsiadów.
+    \item Zakończ, gdy kolejka jest pusta lub jej minimum wynosi $\infty$.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Relaksacja krawędzi}
+  Dla krawędzi $(u,v)$ sprawdzamy, czy droga przez $u$ jest lepsza:
+  \[
+    d_{\mathrm{nowe}}(v)=
+    \min\!\left(d_{\mathrm{stare}}(v),\;d(u)+w(u,v)\right).
+  \]
+  \begin{block}{Aktualizacja}
+    Jeśli $d(u)+w(u,v)<d(v)$, to:
+    \[
+      d(v)\gets d(u)+w(u,v),
+      \qquad \operatorname{poprzednik}(v)\gets u.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Każda poprawa zapamiętuje ostatni krok najlepszej trasy.
+    \item Po zakończeniu poprzednicy pozwalają odtworzyć pełną ścieżkę.
+  \end{itemize}
+\end{frame}
+
+\section{Algorytm w działaniu}
+\begin{frame}
+  \frametitle{Pseudokod}
+  \begin{block}{Dijkstra$(G,s)$}
+    \small
+    \begin{tabular}{@{}l@{}}
+      \texttt{dla każdego v: d[v] := infinity; poprzednik[v] := NIL}\\
+      \texttt{d[s] := 0; Q := kolejka priorytetowa z wierzchołków}\\
+      \texttt{dopóki Q nie jest pusta:}\\
+      \hspace{1em}\texttt{u := usuń z Q wierzchołek o najmniejszym d[u]}\\
+      \hspace{1em}\texttt{dla każdej krawędzi (u,v) o wadze w:}\\
+      \hspace{2em}\texttt{jeżeli d[u] + w < d[v]: zaktualizuj d[v] i poprzednik[v]}\\
+      \hspace{2em}\texttt{zmniejsz klucz v w Q}
+    \end{tabular}
+  \end{block}
+  \vspace{0.3em}
+  \small
+  W praktyce kolejka priorytetowa sprawia, że nie trzeba za każdym razem
+  skanować wszystkich wierzchołków.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Przykład: kolejne zatwierdzenia}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.54\textwidth}
+      \small
+      \begin{tabular}{@{}lrrrrr@{}}
+        \toprule
+        Krok & $A$ & $B$ & $C$ & $D$ & $E$\\
+        \midrule
+        Start & 0 & $\infty$ & $\infty$ & $\infty$ & $\infty$\\
+        po $A$ & 0 & 4 & 1 & $\infty$ & $\infty$\\
+        po $C$ & 0 & 3 & 1 & 6 & 9\\
+        po $B$ & 0 & 3 & 1 & 4 & 9\\
+        po $D$ & 0 & 3 & 1 & 4 & 7\\
+        \bottomrule
+      \end{tabular}
+    \column{0.42\textwidth}
+      \begin{exampleblock}{Kolejność}
+        $A\;\to\;C\;\to\;B\;\to\;D\;\to\;E$
+      \end{exampleblock}
+      \begin{itemize}
+        \item Przez $C$: $d(B)=1+2=3$.
+        \item Przez $B$: $d(D)=3+1=4$.
+        \item Przez $D$: $d(E)=4+3=7$.
+      \end{itemize}
+      \[
+        \delta(A,E)=7.
+      \]
+  \end{columns}
+\end{frame}
+
+\section{Poprawność i wydajność}
+\begin{frame}
+  \frametitle{Dlaczego działa — i kiedy nie działa?}
+  \begin{block}{Niezmiennik}
+    Gdy algorytm zatwierdza wierzchołek $u$, jego odległość $d(u)$ jest
+    równa najkrótszej możliwej odległości od źródła.
+  \end{block}
+  \begin{alertblock}{Ważne ograniczenie}
+    Dijkstra wymaga nieujemnych wag. Ujemna krawędź może sprawić, że
+    późniejsza droga poprawi odległość już zatwierdzonego wierzchołka.
+    Do wag ujemnych użyj np. algorytmu Bellmana--Forda.
+  \end{alertblock}
+  \begin{itemize}
+    \item Wierzchołki nieosiągalne zachowują odległość $\infty$.
+    \item Ujemny cykl osiągalny ze źródła unieważnia minimum dla wierzchołków,
+          do których można z niego dotrzeć.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Koszt obliczeń i najważniejsze wnioski}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Złożoność}
+        Lista sąsiedztwa i kopiec binarny:
+        \[
+          O\!\left((|V|+|E|)\log |V|\right).
+        \]
+        Macierz sąsiedztwa i wyszukiwanie minimum:
+        \[
+          O(|V|^2).
+        \]
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{exampleblock}{Zapamiętaj}
+        \begin{itemize}
+          \item Zachłanny wybór: najmniejsze tymczasowe $d$.
+          \item Relaksacja: sprawdzenie drogi przez sąsiada.
+          \item Warunek: wszystkie wagi są nieujemne.
+        \end{itemize}
+      \end{exampleblock}
+  \end{columns}
+  \vfill
+  \centering
+  \textbf{\color{teal}Dijkstra zamienia lokalne wybory w globalnie najkrótsze trasy.}
+\end{frame}
+
+\end{document}
