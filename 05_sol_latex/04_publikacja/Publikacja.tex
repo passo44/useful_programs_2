@@ -1,0 +1,771 @@
+\documentclass [prd,reprint,eqsecnum,nofootinbib]  {revtex4-1}
+\usepackage{amsfonts,amsmath,amscd,mathrsfs,hyperref}
+\usepackage[normalem]{ulem}
+\usepackage{xcolor}
+\newcommand{\langfix}[2]{\textcolor{green!50!black}{\sout{#1}}\textcolor{blue}{#2}}
+\newcommand{\remove}[1]{\textcolor{green!50!black}{\sout{#1}}}
+\newcommand{\substantive}[1]{\textcolor{red}{#1}}
+\def\SO{\mathsf{SO}}
+\def\so{\mathsf{so}}
+\def\SU{\mathsf{SU}}
+\def\cP{{\cal P}}
+\def\cD{{\cal D}}
+\def\cC{{\cal C}}
+\def\cL{{\cal L}}
+\def\w{\omega}
+\def\v{\wedge}
+%\usepackage[colorinlistoftodos, shadow]{todonotes} %notatki: paczka
+%Komendy do stosowania:
+%\todo{Comment on margin with line}
+%\todo[inline]{Comment in text}
+%\todo[noline]{Comment on margin without line}
+%\missingfigure{Missing picture here.}
+%\listoftodos %notatki: lista rzeczy do poprawy
+
+\begin{document}
+\title{%
+Local Maxwell symmetry and gravity}
+\author{\substantive{Mira Voss}}
+\affiliation{\substantive{Institute for Mathematical Cosmology, University of Asteria}}
+\author{\substantive{Orin Vale}}
+\affiliation{\substantive{Institute for Mathematical Cosmology, University of Asteria}}
+\date{\today}
+\begin{abstract}\noindent
+\langfix{In this paper we discuss}{We discuss} some physical aspects of a theory obtained
+by gauging the AdS-Maxwell symmetry. \langfix{Such theory}{The resulting theory} has the form of
+Einstein gravity coupled to the $\sf{SO(3,1)}$ Yang-Mills field. We
+\langfix{notice}{note} that there is another tetrad field, \langfix{which can be associated}{which can be associated with}
+\langfix{linear combination}{a linear combination} of Lorentz and Maxwell connections.
+\remove{Taking this tetrad as a fundamental variable casts the original theory into a bimetric form.}
+\substantive{An extended model can include a second, independent tetrad and thereby admit a bimetric interpretation; this extra field is not part of the action studied here.}
+\langfix{Finally we discuss}{Finally, we discuss} a simple cosmological model derived from the
+AdS-Maxwell gravity.
+\end{abstract}
+\maketitle
+
+\begin{center}\small
+\remove{Local editorial study copy of arXiv:1110.6812v1. The original authors, affiliation, and citation are retained.}
+\substantive{\textbf{Fictionalized editorial adaptation based on arXiv:1110.6812v1.} The names and university above are fictional and do not identify the authors of the cited source. Blue text marks language corrections, red text marks substantive editorial additions or corrections, and green strike-through marks proposed deletions. The source article is credited in the references; editorial material is not attributed to its authors.}
+\end{center}
+
+\section{Introduction}
+
+The Maxwell symmetry is an extension of Poincar\'e symmetry, \langfix{being a}{and is a}
+symmetry of fields \langfix{on constant electromagnetic background}{in a constant electromagnetic background}
+\cite{Bacry:1970ye}, \cite{Schrader:1972zd}. This symmetry is of
+interest \langfix{from purely algebraic point of view}{from a purely algebraic point of view}.
+\remove{It circumvents a well-known theorem that does not allow for central extension of this algebra.}
+\substantive{The Maxwell algebra instead extends the Poincar\'e algebra by an antisymmetric-tensor generator that transforms nontrivially under Lorentz transformations and is therefore not central. For related algebraic results, see \cite{Galindo:1967}, \cite{Soroka:2011tc}, and \cite{Gomis:2009dm}.}
+
+\langfix{However, until recently  the Maxwell symmetry did not attract much}{Until recently, the Maxwell symmetry attracted little}
+interest. \langfix{This is somehow surprising}{This is somewhat surprising}, because physical systems
+\langfix{living on constant electromagnetic background, or closely to such a}{on a constant electromagnetic background or in a related}
+\langfix{situation related, are frequently encountered and important in}{setting, are common and physically important in}
+physics. \remove{This suggests that the Maxwell symmetry may play a quite
+important role in physics.} \langfix{For example since}{For example, since} the canonical
+\langfix{non-commutativity}{noncommutativity} (for a review, see \cite{Douglas:2001ba}) is
+ultimately related to the behavior of quantum systems on a constant
+electromagnetic background (or \langfix{generalization}{a generalization} thereof), one can
+expect that this symmetry may play an important role in
+non-commutative field theories (as \langfix{already noticed}{already noted} in
+\cite{Doplicher:1994tu}). By the same token, it cannot be ruled out that it is
+relevant in the context of the quantum Hall
+effect.
+
+\langfix{Leaving these speculations to future works, in this paper we}{Leaving these speculations for future work, we}
+investigate the related problem, namely the construction and
+properties of theories with local Maxwell invariance. In the next
+section, following \cite{Durka:2011nf}, we recall the formulation of
+\substantive{such a theory and derive its field equations.} The following
+\substantive{short section discusses possible relations}
+between \substantive{gauged Maxwell theories and bimetric theories} of
+gravity. Finally, \substantive{in Section IV} we discuss a simple class of
+cosmological solutions of this theory.
+
+\section{Gauged Maxwell theory}
+
+\langfix{We begin this section presenting some definitions and then recalling}{We begin this section by introducing some definitions and reviewing}
+\langfix{some of the results presented in}{results from} \cite{Durka:2011nf}.
+
+The starting point of our construction is a generalization of
+Maxwell symmetry, in which the Poincar\'e subalgebra of the original
+Maxwell algebra \cite{Bacry:1970ye}, \cite{Schrader:1972zd} is
+\langfix{replaced with the anti de Sitter counterpart. In other words we}{replaced by its anti-de Sitter counterpart. In other words, we}
+\langfix{consider the algebra of symmetries of (complex scalar, Dirac) fields}{consider the algebra of symmetries of complex-scalar and Dirac fields}
+\langfix{on anti de Sitter space and constant electromagnetic}{on anti-de Sitter space and in a constant electromagnetic}
+background\footnote{\remove{A detailed discussion will be presented in a forthcoming paper.} \substantive{Here we include only the algebraic structure needed for the subsequent construction.}}. \substantive{This algebra, which is isomorphic to $\sf{so}(3,1)\oplus\sf{so}(3,2)$, has been discussed previously in}
+\cite{Soroka:2006aj}, \cite{Bonanos:2010fw},
+\cite{Lukierski:2010dy} and has the following form
+\cite{Durka:2011nf}
+\begin{align}
+&[\mathcal{P}_{a},\mathcal{P}_{b}]=i(\mathcal{M}_{ab}-\mathcal{Z}_{ab})\,
+,\nonumber\\
+&[\mathcal{M}_{ab},\mathcal{M}_{cd}]=-i(\eta_{ac}\mathcal{M}_{bd}+\ldots)\, ,\nonumber\\
+&[\mathcal{M}_{ab},\mathcal{Z}_{cd}]=-i(\eta_{ac}\mathcal{Z}_{bd}+\ldots)\,,\nonumber\\
+&[\mathcal{Z}_{ab},\mathcal{Z}_{cd}]=-i(\eta_{ac}\mathcal{Z}_{bd}+\ldots)\, ,\nonumber\\
+&[\mathcal{M}_{ab},\mathcal{P}_c]=-i(\eta_{ac}\mathcal{P}_{b}-\eta_{bc}\mathcal{P}_{a}),\quad
+[\mathcal{Z}_{ab},\mathcal{P}_{c}]=0\,,\label{1}
+\end{align}
+where $\ldots$ denotes three more terms obtained by
+antisymmetrization in the pairs of indices $(ab)$ and $(cd)$. The
+\substantive{The original Maxwell algebra} \cite{Soroka:2006aj},
+\cite{Bonanos:2010fw}, \cite{Lukierski:2010dy} \substantive{follows by contracting (\ref{1}), which sets $\mathcal{M}$ on the right-hand side of the first commutator and the entire right-hand side of the fourth commutator to zero.}
+
+This algebra can be gauged by defining the gauge field (connection)
+\begin{equation}\label{2}
+\mathbb{A}_{\mu}=\frac{1}{2}\omega_\mu{}^{ab}
+\mathcal{M}_{ab}+\frac{1}{\ell}e_\mu{}^{a}
+\mathcal{P}_{a}+\frac{1}{2}h_\mu{}^{ab} \mathcal{Z}_{ab}\,,
+\end{equation}
+and its curvature
+\begin{equation}\label{3}
+\mathbb{F}_{\mu\nu}=\partial_\mu\mathbb{A}_{\nu}-\partial_\nu\mathbb{A}_{\mu}-i[\mathbb{A}_{\mu},\mathbb{A}_{\nu}]\,,
+\end{equation}
+which can be decomposed into Lorentz, translational, and Maxwell
+parts
+\begin{equation}\label{4}
+\mathbb{F}_{\mu\nu}=\frac12\, F_{\mu\nu}^{ab}\, \mathcal{M}_{ab}
++\frac{1}{\ell}T_{\mu\nu}^{a}\,\mathcal{P}_{a}+ \frac12\,
+G_{\mu\nu}^{ab}\, \mathcal{Z}_{ab}\,,
+\end{equation}
+where
+\begin{eqnarray}
+F_{\mu\nu}^{ab}&=&R^{ab}_{\mu\nu}+\frac{1}{\ell^2}( e^a_\mu e^b_\nu- e^a_\nu e^b_\mu) \,,\label{5a}\\
+T_{\mu\nu}^{a}&=&D^\omega_\mu e^a_\nu -D^\omega_\nu e^a_\mu\,,\label{5b}\\
+G_{\mu\nu}^{ab}&=&D^\omega_\mu h^{ab}_\nu -D^\omega_\nu
+h^{ab}_\mu\nonumber-\frac{1}{\ell^2}( e^a_\mu e^b_\nu- e^a_\nu
+e^b_\mu)\\ &+&(h^{ac}_\mu h^{\quad b}_{\nu\,c}-h^{ac}_\nu h^{\quad
+b}_{\mu\,c})\, .\label{5c}
+\end{eqnarray}
+\langfix{In the formula above}{In the formulas above} we define $$D^\omega_\mu(\ast)\equiv
+\partial_\mu(\ast)-i[\omega_\mu,(\ast)]$$ the covariant
+derivative of the Lorentz connection $\omega$.
+
+The gauge transformations of the gauge fields $h_\mu{}^{ab}$,
+$\omega_\mu{}^{ab}$, and $e_\mu{}^{a}$ \textcolor{blue}{are}
+\begin{eqnarray}
+        \delta_\Theta h^{ab}_{\mu}&=&D^\omega_\mu \tau^{ab}+
+h^{ac}_\mu(\lambda+\tau)_{c}^{\;\,b}+h^{bc}_\mu(\lambda+\tau)^{a}_{\;\;c}\label{6}\quad\\
+      \delta_\Theta \omega^{ab}_{\mu}&=& D^\omega_\mu \lambda^{ab}
+      \label{7}\\
+   \delta_\Theta e^{a}_{\mu}&=&-\lambda^a_{\;b}
+    \,e^b_\mu\,,\label{8}
+\end{eqnarray}
+\substantive{where $\lambda^{ab}$ and $\tau^{ab}$ are the parameters of local
+Lorentz and Maxwell symmetries, respectively.} The
+components of the curvature transform in a homogeneous way
+\begin{eqnarray}
+        \delta_\Theta G^{ab}_{\mu\nu}&=&-[\tau,F_{\mu\nu}]^{ab}-[(\lambda+\tau),G_{\mu\nu}]^{ab}\label{9}\\
+      \delta_\Theta F^{ab}_{\mu\nu}&=&-[\lambda,F_{\mu\nu}]^{ab}  \label{10}\\
+    \delta_\Theta
+    T^{a}_{\mu\nu}&=&-\lambda^a_{\;b}T^b_{\mu\nu}\,.\label{11}
+\end{eqnarray}
+\substantive{We have omitted local translations: in the spacetime formulation used here, diffeomorphism invariance is manifest, whereas local translations are not an independent internal symmetry of the action.}
+
+\substantive{One Lorentz- and Maxwell-invariant four-form, linear in curvature and quadratic in the tetrad, is the Einstein--Hilbert action (see \cite{Durka:2011nf} and references therein):}
+\begin{equation}
+S_{E} =\frac1{64\pi G}\,
+\int\epsilon_{abcd}\left(R_{\mu\nu}{}^{ab}e_{\rho}^{c}e_{\sigma}^{d}
+-\frac{\Lambda}{3}e_{\mu}^{a}e_{\nu}^{b}e_{\rho}^{ c}e_{\sigma}^{
+d}\right)\epsilon^{\mu\nu\rho\sigma}\label{12}
+\end{equation}
+\substantive{This is the standard Einstein action with a cosmological term. Other curvature-squared invariants can be added; the specific Euler and Pontryagin combinations are topological in four dimensions, whereas generic curvature-squared terms need not be.}
+
+\substantive{We now comment on the relation between our construction and that of the recent paper \cite{deAzcarraga:2010sw}. The authors construct curvatures similar to those in (\ref{5a})--(\ref{5c}), but their action includes all geometric combinations that are locally Lorentz invariant. This choice explicitly breaks the Maxwell symmetry. Consequently, the geometric action derived in \cite{deAzcarraga:2010sw} is richer than the one derived in \cite{Durka:2011nf} and presented above.}
+
+\substantive{Although the action (\ref{12}) does not include the Maxwell curvature $G$, nontrivial invariant kinetic terms can be built from the full curvature. Equations (\ref{9}) and (\ref{10}) identify two candidate terms. The first is the Yang--Mills action with}
+the $\sf{SO(3,1)}$ gauge group, already found in
+\cite{Soroka:2011tc}, \cite{Durka:2011nf}
+\begin{equation}\label{13}
+ S_{1}= -  \frac1{4\varrho_1}\,\int d^4x\, e\, \big( F_{\mu\nu}{}^{ab} + G_{\mu\nu}{}^{ab}\big) \big( F^{\mu\nu}{}_{ab} +
+    G^{\mu\nu}{}_{ab}\big)\, .
+\end{equation}
+Noting that $\epsilon^{abcd}$ is an  invariant tensor of
+$\sf{SO(3,1)}$, we can construct yet another manifestly gauge
+invariant action
+\begin{equation}\label{13a}
+ S_{2}= -  \frac1{4\varrho_2}\,\int d^4x\, e\, \big( F_{\mu\nu}{}^{ab} + G_{\mu\nu}{}^{ab}\big) \big( F^{\mu\nu}{}^{cd} +
+    G^{\mu\nu}{}^{cd}\big) \epsilon_{abcd}\, .
+\end{equation}
+In the formulas above $\varrho_1$ and $\varrho_2$ are two
+dimensionless coupling constants.
+
+\substantive{Using the explicit forms of the curvatures $F$ and $G$ in (\ref{5a}) and (\ref{5c}), these actions can be simplified further.}
+Indeed
+$$
+F_{\mu\nu}{}^{ab}(\omega, e) + G_{\mu\nu}{}^{ab}(h,\omega,e) =
+H_{\mu\nu}{}^{ab}(\varpi)
+$$
+where $H_{\mu\nu}{}^{ab}(\varpi)$ is the curvature tensor of the
+connection $\varpi_{\mu}{}^{ab}\equiv
+\omega_{\mu}{}^{ab}+h_{\mu}{}^{ab}$. From now on we consider
+$\varpi$ to be the new fundamental variable. The total action is the
+sum of the Einstein one (\ref{12}) and the actions for the field
+$\varpi$
+\begin{align}
+S &= S_E + S_1 +S_2 \nonumber\\
+&=\frac{1}{64\pi
+G}\int\epsilon_{abcd}\left(R_{\mu\nu}{}^{ab}e_{\rho}^{c}e_{\sigma}^{d}
+-\frac{\Lambda}{3}e_{\mu}^{a}e_{\nu}^{b}e_{\rho}^{ c}e_{\sigma}^{
+d}\right)\epsilon^{\mu\nu\rho\sigma}\nonumber\\
+&-\frac14\,\int  e\, \left(\frac1{\varrho_1}\, H_{\mu\nu}{}^{ab}
+H^{\mu\nu}{}_{ab}+ \frac1{\varrho_2}\,H_{\mu\nu}{}^{ab}
+H^{\mu\nu}{}^{cd}\,\epsilon_{abcd}\right)\, .\label{14}
+\end{align}
+
+The field equations resulting from this action are Einstein
+equations (with cosmological constant term)
+\begin{equation}\label{15a}
+    R_{\mu\nu}-\frac12\, g_{\mu\nu}\, R +\Lambda\, g_{\mu\nu}= 8\pi G T_{\mu\nu}
+\end{equation}
+whose \langfix{right hand side}{right-hand side} is the
+\langfix{energy momentum}{energy-momentum} tensor for the field
+$H$
+\begin{align}
+    T_{\mu\nu} &= \frac{1}{\varrho_1}\left(H_{\mu\lambda}{}^{ab} H_\nu{}^\lambda{}_{ab} -
+    \frac14\, g_{\mu\nu}\,H_{\lambda\sigma}{}^{ab}
+    H^{\lambda\sigma}{}_{ab}\right) \nonumber\\
+    &+\frac{1}{\varrho_2}\left(H_{\mu\lambda}{}^{ab} H_\nu{}^\lambda{}^{cd} -
+    \frac14\, g_{\mu\nu}\,H_{\lambda\sigma}{}^{ab}
+    H^{\lambda\sigma}{}^{cd}\right)\epsilon_{abcd}\label{15}
+\end{align}
+
+
+The field equations for $\varpi$ differ slightly from the standard
+Yang-Mills form and read
+\begin{equation}\label{16}
+    \nabla^\mu \left(\frac1{\varrho_1}\, H_{\mu\nu}{}^{ab} +\frac1{\varrho_2}\,\epsilon^{abcd}
+    H_{\mu\nu}{}_{cd}\right)=0\,,
+\end{equation}
+where $\nabla$ is the covariant derivative of the metric constructed
+from the tetrad $e^a_\mu$ (as a result of field equations for the
+action (\ref{14}) the spacetime torsion vanishes) acting on
+spacetime indices, and of connection $\varpi$ acting on the algebra
+indices.
+
+\substantive{The non-compact internal group gives an indefinite invariant quadratic form. The standard Yang--Mills kinetic term therefore is not positive definite and raises a unitarity problem upon quantization \cite{Hsu:1980zt}. Classically, coupling this field to gravity also permits energy densities of either sign, as is visible in the $T_{00}$ component of the energy-momentum tensor in (\ref{15}). We illustrate this issue in Section IV using homogeneous cosmological solutions of the action (\ref{14}).}
+
+\section{Bimetric interpretation}
+
+\langfix{In this section we briefly discuss}{In this section, we briefly discuss} the relation between the gauged
+Maxwell theory and \langfix{bi-metric}{bimetric} theories. \substantive{To begin with, note}
+\substantive{that the gauge transformations of the connection $\varpi$ introduced
+in the preceding section have the same formal structure as those
+of the gravitational connection $\omega$. Therefore, we can}
+associate it with another ``tetrad'' one-form $f^a$ and the
+``torsion'' two-form $\tau^a$
+\begin{equation}\label{17}
+    df^a + \varpi^a{}_b\wedge f^b=\tau^a\,.
+\end{equation}
+\substantive{Editorial clarification: $f^a$ is an additional independent field in this extension. The original action (\ref{14}) contains no $f^a$; therefore the bimetric dynamics discussed here does not follow from (\ref{14}) alone.}
+\substantive{Given the new tetrad field $f^a$, we can construct
+another gauge-invariant action: the Einstein action for the fields
+$f$ and $\varpi$. Explicitly,}
+\begin{equation}
+S_{E'} =\frac1{64\pi G'}\,
+\int\epsilon_{abcd}\left(H_{\mu\nu}{}^{ab}f_{\rho}^{c}f_{\sigma}^{d}
+-\frac{\Lambda'}{3}f_{\mu}^{a}f_{\nu}^{b}f_{\rho}^{ c}f_{\sigma}^{
+d}\right)\epsilon^{\mu\nu\rho\sigma}\label{18}
+\end{equation}
+is manifestly gauge invariant, exactly as the Einstein action
+(\ref{12}) is. \substantive{The sum of $S_E$ and $S_{E'}$ resembles the $f-g$ theory of Isham, Salam, and Strathdee \cite{Isham:1971gm} in the first-order formalism. The two tetrads define metrics $g_{\mu\nu} = e_\mu{}^ae_\nu{}^b\eta_{ab}$ and $q_{\mu\nu} = f_\mu{}^af_\nu{}^b\eta_{ab}$, so a contact interaction can be constructed from these metrics. In a conventional bimetric model, such an interaction generally couples the two sectors; its consistency and degrees of freedom depend on the chosen potential. Here both sectors already share diffeomorphism invariance. A local, derivative-free contact action in this class can be written as}
+\begin{equation}\label{19}
+    \substantive{S_{cont} = \int d^4x\,M^2(-g)^u(-q)^{(1/2-u)}\, V(g^{-1}q)}
+\end{equation}
+where $(g^{-1}q)^\mu{}_\nu = g^{\mu\rho}q_{\rho\nu}$ and $V$ is an
+arbitrary scalar potential constructed from this tensor, with dimensions chosen so that the integrand has mass dimension four.
+\substantive{This is a symmetry-allowed potential; an arbitrary choice of $V$ does not by itself establish ghost freedom or stability.}
+
+\substantive{Bimetric theories have been studied from many
+perspectives, e.g., in \cite{Banados:2008fi}, \cite{Damour:2002wu},
+\cite{Damour:2002ws}, \cite{ArkaniHamed:2002sp}, \cite{Blas:2005yk},
+\cite{Speziale:2010cf}; see also \cite{Clifton:2011jh} for a recent
+comprehensive review. Determining whether local Maxwell symmetry has
+a natural role in any of these settings (brane worlds, Kaluza--Klein models,
+noncommutative geometry, and related frameworks) remains a topic for future work.}
+
+\section{Example: a simple cosmological model}
+
+\substantive{We now illustrate the model defined by the action (\ref{14}) with a simple cosmological solution. This example also exhibits the energy-density sign problem discussed in Section II.}
+
+We make use of the simplest, flat FRW metric, which has the form
+\begin{equation}\label{20}
+    ds^2 =-N(t)^2dt^2+a(t)^2 (dx^2+dy^2+dz^2)
+\end{equation}
+\substantive{We analyze the model using the variational principle rather than the equations of motion. Substituting the metric (\ref{20}) into the Einstein action (\ref{12}) and omitting the (infinite) spatial-volume factor gives}
+\begin{equation}
+S_E=\frac{1}{8\pi G}\int dt \left(-\frac{3}{N}a\dot a^2-\Lambda a^3
+N\right)\,.\label{21}
+\end{equation}
+
+\substantive{We now turn to the gauge-field part of the action. We seek the most general ansatz compatible with the symmetries of the FRW background (\ref{20}). The allowed spatial tensors are those invariant under the Euclidean group. Accordingly, we take the only nonvanishing components of the connection $\varpi$ to be}
+\begin{equation}\label{22}
+    \varpi_i{}^{0\alpha} = f(t)\, \delta_i^\alpha\,,
+    \quad \varpi_i{}^{\alpha\beta} = g(t)\,
+    \epsilon_i{}^{\alpha\beta}\,,\quad \alpha,\beta=1,2,3\,.
+\end{equation}
+\substantive{We show in the Appendix that this ansatz is consistent with the background symmetries.}
+
+\substantive{Substituting this ansatz and the metric (\ref{20}) into the action $S_1$ in (\ref{13}) gives}
+\begin{equation}
+    S_1 =\frac1{\varrho_1}\int dt \left( \frac{3a}{N}\Big(\dot{g}^2 -\dot{f}^2\Big)
++ \frac{3N}{a} g^2\Big(4f^2-g^2\Big) \right)\label{23}
+\end{equation}
+Similarly, the action $S_2$ in (\ref{14}) takes the form
+\begin{equation}
+    S_2 =\frac1{\varrho_2}\int dt \left( \frac{12a}{N}\, \dot f\,\dot g - \frac{24N}{a}\, f\, g^3\right)\label{24}
+\end{equation}
+\substantive{The kinetic term in the action (\ref{23}) has the wrong sign, and its potential is unbounded below. As discussed above, these features illustrate problems associated with a non-compact gauge group.}
+
+\substantive{The Einstein equations follow by varying the action $S_E+S_1+S_2$ with respect to the scale factor $a(t)$ and the lapse function $N(t)$. Because the lapse is a Lagrange multiplier, we may set $N(t)=1$ after variation. The resulting equations are}
+\begin{align}
+\left(\frac{\dot{a}}{a} \right)^2-\frac{\Lambda}{3}
+ &=\frac{8\pi G}{3\varrho_1}\left[\frac{3}{a^2} \left(\dot g^2 - \dot
+ f^2\right)
+ -\frac{3}{a^4}\,g^2\left(4f^2-g^2\right)\right]\nonumber\\
+ &+\frac{8\pi G}{3\varrho_2}\left[\frac{12}{a^2}\, \dot f \dot g +\frac{24}{a^4}\,f\, g^3\right]\,.\label{25}
+\end{align}
+and
+\begin{align}
+\frac{2\ddot a}{a} &+ \left(\frac{\dot a}{a}\right)^2 - \Lambda
+ =-\frac{8\pi G}{3\varrho_1}\left[\frac{3}{a^2} \left(\dot g^2 - \dot
+ f^2\right)\right.\nonumber\\
+ &-\left.\frac{3}{a^4}\,g^2\left(4f^2-g^2\right)\right]
+ -\frac{8\pi G}{3\varrho_2}\left[\frac{12}{a^2}\, \dot f \dot g +\frac{24}{a^4}\,f\, g^3\right]\label{26}
+\end{align}
+Comparing these equations with the Friedmann equations in the
+canonical form
+$$
+\left(\frac{\dot{a}}{a} \right)^2-\frac\Lambda3=\frac{8\pi
+G}{3}\varepsilon\, , \quad \ddot a -\frac{\Lambda a}3=-\frac{4\pi
+G}{3}(\varepsilon+3p)a
+$$
+we see that in our case the energy density is
+\begin{align}
+    \varepsilon&= \frac{1}{\varrho_1}\left[\frac{3}{a^2} \left(\dot g^2 - \dot
+ f^2\right)
+ -\frac{3}{a^4}\,g^2\left(4f^2-g^2\right)\right]\nonumber\\
+ &+\frac{1}{\varrho_2}\left[\frac{12}{a^2}\, \dot f \dot g +\frac{24}{a^4}\,f\, g^3\right]\label{27}
+\end{align}
+\substantive{This energy density is not positive definite. The pressure is}
+\begin{equation}\label{28}
+    p=\frac\varepsilon3
+\end{equation}
+as it should be, because the field $\varpi$ is a massless Yang-Mills
+field. \substantive{Therefore, eqs.\ (\ref{25}) and (\ref{26}) describe a universe
+with a cosmological constant and radiation.} \remove{The three closed-form branches printed in the original version omit the sign conditions on the conserved radiation constant.}
+\remove{The original qualitative discussion of the energy-density bound.}
+\substantive{The first Friedmann constraint implies $\varepsilon\geq-\Lambda/(8\pi G)$. Thus $\varepsilon\geq0$ for $\Lambda=0$, it has a positive lower bound for $\Lambda<0$, and it is bounded below (but may be negative) for $\Lambda>0$. This is a necessary constraint on homogeneous solutions; it does not establish that the same bound holds for general field configurations.}
+
+For completeness we write the $g$ and $f$ equations of motion. They
+read
+\begin{equation}
+\frac1{\varrho_1}\left[ -(a\dot g)\dot{} + \frac{4}a\, gf^2 -
+\frac{2}a\, g^3\right] -\frac1{\varrho_2}\left[ (2a\dot f)\dot{} +
+\frac{12}a\, fg^2 \right]=0\label{29}
+\end{equation}
+and
+\begin{equation}
+\frac1{\varrho_1}\left[ (a\dot f)\dot{} + \frac{4}a\, g^2f \right]
+-\frac1{\varrho_2}\left[ (2a\dot g)\dot{} + \frac{4}a\, g^3
+\right]=0\label{30}
+\end{equation}
+\substantive{These equations are consistent with the continuity equation}
+\begin{equation}\label{31}
+\dot \varepsilon +3H(\varepsilon+p)= \dot \varepsilon
++4H\varepsilon=0\,,
+\end{equation}
+where we used (\ref{28}). \substantive{Indeed, substituting (\ref{27}) into
+(\ref{31}) yields}
+\begin{equation}\label{32}
+    \dot f\, \mbox{\framebox{(\ref{29})}} +\dot g\, \mbox{\framebox{(\ref{30})}}=0\,.
+\end{equation}
+
+
+
+\substantive{For a constant solution with $f$ and $g$ time-independent and $g\ne0$, equation (\ref{30}) gives}
+$$f=\frac{\varrho_1}{\varrho_2}\,g\,.$$ \substantive{Equation (\ref{29}) then implies}
+\substantive{that a nontrivial solution requires}
+$$\left(\frac{\varrho_1}{\varrho_2}\right)^2=-\frac1{4}\,,$$
+\substantive{which is impossible for real couplings. The same conclusion follows}
+if one takes $\dot g,\, \dot f \sim a^{-1}$. This suggests that the
+dynamics of the fields $f$ and $g$ is quite nontrivial and will be
+discussed elsewhere.
+
+
+
+
+
+
+\appendix*
+\section{Cosmological gauge field}
+
+In this appendix we derive the most general form of the gauge field
+$h_\mu^{ab}$ on the flat FRW background. The infinitesimal
+symmetries of this background are \langfix{spacial translations}{spatial translations} and
+rotations, which together form the \langfix{three dimensional}{three-dimensional} Euclidean group
+with the algebra (since the metric on the constant time section of
+the flat FRW spacetime is, up to the rescaling, just $\delta_{ij}$,
+\langfix{we will be not very careful in placing indices up or down}{we will not distinguish carefully between upper and lower indices})
+\begin{equation}\label{a1}
+    [R_i, R_j] = \epsilon_{ijk}\, R_k, \, [R_i, T_j] = \epsilon_{ijk}\, T_k, \, [T_i, T_j]
+    =0\, .
+\end{equation}
+The Killing vector fields of the flat FRW spacetime form a
+representation of this algebra
+\begin{align}
+T_i &= \frac{\partial}{\partial x^i}\nonumber \\ R_i
+&=\epsilon_{ijk}\, x^j \,\frac{\partial}{\partial x^k}\label{a2}
+\end{align}
+
+The \langfix{gauge field invariance}{invariance of the gauge field} under the action of symmetries of
+spacetime means that the Lie derivatives of the field along the
+Killing vectors of the symmetries are zero, up to the gauge
+transformations, i.e. \langfix{(for general theory see}{(see, e.g.,} \cite{Forgacs:1979zs}
+and \cite{Jackiw:1979ub})
+\begin{align}
+    {\cal L}_{T_i}\,h_\mu^{ab} &= \partial_\mu \lambda^{(T)}_i{}^{ab}
+    + [h_\mu,\lambda^{(T)}_i]^{ab}\,,\label{a3}\\  {\cal L}_{R_i}\,h_\mu^{ab} &= \partial_\mu \lambda^{(R)}_i{}^{ab}
+    + [h_\mu,\lambda^{(R)}_i]^{ab}\,.\label{a4}
+\end{align}
+There are important integrability conditions for these equations
+resulting from the identity
+$$
+[{\cal L}_X, {\cal L}_Y] = {\cal L}_{[X,Y]}\, ,
+$$
+which leads to the following condition on the gauge parameters
+$\lambda$
+\begin{equation}\label{a5}
+{\cal L}_X\lambda^{(Y)}-{\cal L}_Y\lambda^{(X)}
+-[\lambda^{(X)},\lambda^{(Y)}] =\lambda^{([X,Y])}\,.
+\end{equation}
+\substantive{For two translations, equation (\ref{a5}) takes the form}
+\begin{equation}\label{a6}
+    \partial_i\lambda^{(T)}_j{}^{ab}-
+    \partial_j\lambda^{(T)}_i{}^{ab} -
+    [\lambda^{(T)}_i,\lambda^{(T)}_j]^{ab}=0\, .
+\end{equation}
+\remove{The assertion that flatness forces the translation gauge parameter to vanish identically.}
+\substantive{Equation (\ref{a6}) establishes that the translation compensator is flat; it does not by itself imply pointwise vanishing. On a simply connected patch one may choose a gauge in which it vanishes. The subsequent reduction is understood in that gauge; global holonomy or boundary conditions may require separate treatment.}
+
+\substantive{Applying equation (\ref{a5}) to rotations and translations gives}
+$$
+\partial_i\lambda^{(R)}_j{}^{ab}=0
+$$
+\substantive{Thus, $\lambda^{(R)}_j{}^{ab}$ is constant. Applying equation (\ref{a5}) to rotations gives}
+\begin{equation}\label{a7}
+    [\lambda^{(R)}_i,\lambda^{(R)}_j]^{ab}=\epsilon_{ijk}\,
+    \lambda^{(R)}_k{}^{ab}\,,
+\end{equation}
+which means that the matrices $\lambda^{(R)}_i{}^{ab}$ form a
+representation of the rotation group $\sf{SO(3)}$.
+
+\substantive{Knowing this, we return to equations (\ref{a3}) and}
+\substantive{(\ref{a4}), which now take a simpler form}
+\begin{align}
+    {\cal L}_{T_i}\,h_\mu^{ab} &= 0\label{a8}\\  {\cal L}_{R_i}\,h_\mu^{ab} &=  [h_\mu,\lambda^{(R)}_i]^{ab}\label{a9}
+\end{align}
+\langfix{Equation (\ref{a8}) tells that}{Equation (\ref{a8}) implies that} the gauge field depends only on time
+$h_\mu^{ab}(x,t) = h_\mu^{ab}(t)$. \langfix{Then from}{It then follows from} (\ref{a9})
+that $h_0^{ab}$ commutes with all the matrices $\lambda^{(R)}_i$ and
+therefore must be zero, and
+\begin{equation}\label{a10}
+\epsilon_{ijk}\, h_j^{ab}=[h_k,\lambda^{(R)}_i]^{ab}
+\end{equation}
+Returning to eq.\ (\ref{a7}) we see that the matrices
+$\lambda^{(R)}_i{}^{ab}$ could be represented as matrices of
+generators of rotations in the Lorentz group $\sf{SO(3,1)}$ so that
+explicitly
+\begin{equation}\label{a11}
+\lambda^{(R)}_i{}^{\alpha\beta} = \epsilon_i{}^{\alpha\beta}\,,
+\quad\lambda^{(R)}_i{}^{\alpha0} =0\,, \quad \alpha,\beta=1,2,3
+\end{equation}
+\substantive{Substituting this into (\ref{a10}), one finds two solutions:}
+\begin{equation}\label{a12}
+h_j^{0\beta} =f(t) \, \delta_j^\beta\,, \quad h_j^{\alpha\beta} =
+g(t)\, \textcolor{red}{\epsilon_j{}^{\alpha\beta}}
+\end{equation}
+\substantive{Together, these give the ansatz used in the main text.}
+
+\begin{acknowledgments}
+\remove{We thank Sabine Hossenfelder for correspondence. The work of J. Kowalski-Glikman was supported in part by the grant 182/N-QGG/2008/0; the work of R. Durka was supported by the National Science Center grants N202 112740 and 2011/01/N/ST2/00409 and by the European Human Capital Programme.}
+\end{acknowledgments}
+
+\section{\textcolor{red}{Editorial supplement: conformal dynamics and analytic branches}}
+\begingroup\color{red}
+This editorial supplement is an independent calculation based on the equations in the cited source; it is not part of the arXiv submission and is not attributed to its authors. Set $d\eta=dt/a(t)$, write $F(\eta)=f(t)$ and $G(\eta)=g(t)$, and define $\alpha=\varrho_1/\varrho_2$. Since $a\dot f=F'$ and $(a\dot f)^{\displaystyle\cdot}=F''/a$ (and likewise for $g$), equations (\ref{29})--(\ref{30}) become the autonomous system
+\begin{align}
+F''&=\frac{4FG\left[2\alpha F-(1+6\alpha^2)G\right]}{1+4\alpha^2},\\
+G''&=\frac{4FG(F-\alpha G)}{1+4\alpha^2}-2G^3.
+\end{align}
+Here primes denote derivatives with respect to conformal time $\eta$. Multiplying (\ref{27}) by $a^4$ gives the conserved quantity
+\begin{align}
+\mathcal E=a^4\varepsilon&=\frac{1}{\varrho_1}\left[3(G'^2-F'^2)-3G^2(4F^2-G^2)\right]\\
+&\quad+\frac{1}{\varrho_2}\left[12F'G'+24FG^3\right].
+\end{align}
+Its constancy follows from (\ref{31}) and $p=\varepsilon/3$.
+
+For a reproducible numerical check, take $\alpha=1$, $\varrho_1=\varrho_2=1$, $F(0)=1$, $G(0)=0.1$, and $F'(0)=G'(0)=0$. An explicit fourth-order Runge--Kutta integration with step $\Delta\eta=10^{-4}$ gives:
+\begin{center}
+\begin{tabular}{rrrr}
+$\eta$ & $F$ & $G$ & $\mathcal E$ \\
+0.000 & 1.000000000 & 0.100000000 & $-0.095700000$ \\
+0.025 & 1.000032501 & 0.100021876 & $-0.095700000$ \\
+0.050 & 1.000130016 & 0.100087515 & $-0.095700000$ \\
+0.075 & 1.000292580 & 0.100196949 & $-0.095700000$ \\
+0.100 & 1.000520254 & 0.100350235 & $-0.095700000$ \\
+\end{tabular}
+\end{center}
+The computed final state is $(F,G,F',G')=(1.000520254,0.100350235,0.010410174,0.007009407)$; the absolute drift in $\mathcal E$ is approximately $4.4\times10^{-16}$ in double precision. This is a numerical consistency check for one short trajectory, not a stability analysis or a classification of solutions.
+
+For a step-size check, the maximum absolute difference in the four components of the final state at $\eta=0.1$, relative to a run with $\Delta\eta=10^{-5}$, is
+\begin{center}
+\begin{tabular}{rr}
+$\Delta\eta$ & maximum absolute difference\\
+0.10000 & $4.92\times10^{-9}$\\
+0.05000 & $3.08\times10^{-10}$\\
+0.02500 & $1.93\times10^{-11}$\\
+0.01250 & $1.21\times10^{-12}$\\
+0.00625 & $7.54\times10^{-14}$\\
+\end{tabular}
+\end{center}
+The approximately fourth-order reduction is consistent with the classical Runge--Kutta method on this short interval. These data test numerical convergence, not long-time stability.
+
+\substantive{For the stated initial data, $\mathcal E=-0.0957$. For positive Newton's constant, the radiation constant $\mathcal C=(8\pi G/3)\mathcal E$ is therefore negative. This gauge-field trajectory cannot be paired with a real flat-FRW solution when $\Lambda\leq0$. For $\Lambda>0$, it can be paired with the negative-$\mathcal C$ cosh branch below, provided the initial scale factor and Hubble rate satisfy the Friedmann constraint.}
+
+The radiation continuity equation also permits an analytic solution for the scale factor. Define $\mathcal C=(8\pi G/3)a^4\varepsilon$, which is constant, and $x=a^2$. The first Friedmann equation reduces to
+\begin{equation}
+H^2=\frac{\Lambda}{3}+\frac{\mathcal C}{a^4},\qquad \dot{x}^{\,2}=\frac{4\Lambda}{3}x^2+4\mathcal C.
+\end{equation}
+For $a>0$, the real branches are
+\begin{align*}
+x(t)&=2\sqrt{\mathcal C}\,(t-t_0), &&\Lambda=0,\quad \mathcal C>0,\\
+x(t)&=\sqrt{\frac{3\mathcal C}{\Lambda}}\sinh\!\left(2\sqrt{\frac{\Lambda}{3}}(t-t_0)\right), &&\Lambda>0,\quad \mathcal C>0,\\
+x(t)&=x_0\exp\!\left(\pm2\sqrt{\frac{\Lambda}{3}}(t-t_0)\right), &&\Lambda>0,\quad \mathcal C=0,\\
+x(t)&=\sqrt{\frac{3|\mathcal C|}{\Lambda}}\cosh\!\left(2\sqrt{\frac{\Lambda}{3}}(t-t_0)\right), &&\Lambda>0,\quad \mathcal C<0,\\
+x(t)&=\sqrt{\frac{3\mathcal C}{|\Lambda|}}\sin\!\left(2\sqrt{\frac{|\Lambda|}{3}}(t-t_0)\right), &&\Lambda<0,\quad \mathcal C>0.
+\end{align*}
+All branches are restricted to intervals on which $x>0$; the sign of $\dot x$ distinguishes expansion from contraction. The cosh branch includes both sides of a bounce, while time reversal gives the contracting counterparts of the linear and sinh branches. For $\Lambda<0$ and $\mathcal C\leq0$, there is no real solution with $a>0$. For $\Lambda=0$ and $\mathcal C=0$, $a$ is constant. The original cosine branch for negative $\Lambda$ is equivalent to the sine branch after a time shift; the conditions above make explicit which signs of the conserved radiation term allow real solutions. In all cases $a(t)=\sqrt{x(t)}$.
+
+\section*{Conclusions}
+The gauged AdS--Maxwell model considered here couples Einstein gravity to an $\mathsf{SO}(3,1)$ Yang--Mills field. The non-compact internal symmetry permits an indefinite energy density, so the homogeneous Friedmann constraint places real-solution bounds on the radiation constant; it does not imply a positive energy theorem for general field configurations. The bimetric construction requires an additional independent tetrad and a separately specified interaction potential, and is not a consequence of the action (\ref{14}) by itself.
+
+In the flat-FRW reduction, conformal time isolates an autonomous nonlinear system for the gauge amplitudes and the radiation continuity equation gives an analytic scale-factor solution for each allowed sign of $(\Lambda,\mathcal C)$. The numerical trajectory and step-size check above verify the reduced equations and conserved quantity over a short interval only. They do not establish global regularity, stability, or a closed-form solution for generic gauge-field initial data. In particular, the simple exact branch $G=0$, $F=F_0+v\eta$ follows directly from the autonomous system; no closed-form solution for generic nontrivial gauge-field initial data is derived here.
+\endgroup
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{thebibliography}{99.}
+
+%\cite{Bacry:1970ye}
+\bibitem{Bacry:1970ye}
+  H.~Bacry, P.~Combe, J.~L.~Richard,
+  ``Group-theoretical analysis of elementary particles in an external electromagnetic field. 1.
+  the relativistic particle in a constant and uniform field,''
+  Nuovo Cim.\  {\bf A67 } (1970)  267-299.
+
+%\cite{Schrader:1972zd}
+\bibitem{Schrader:1972zd}
+  R.~Schrader,
+  ``The maxwell group and the quantum theory of particles in classical homogeneous electromagnetic fields,''
+  Fortsch.\ Phys.\  {\bf 20 } (1972)  701-734.
+
+  %\cite{Galindo:1967}
+\bibitem{Galindo:1967}
+  A.~Galindo,
+  ``Lie algebra extensions of the Poincar\'e Algebra,''
+  J.\ Math.\ Phys.\  {\bf 8 } (1967)  768.
+
+%\cite{Soroka:2011tc}
+\bibitem{Soroka:2011tc}
+  D.~V.~Soroka and V.~A.~Soroka,
+  ``Gauge semi-simple extension of the Poincar\'e group,''
+  arXiv:1101.1591 [hep-th].
+  %%CITATION = ARXIV:1101.1591;%%
+
+%\cite{Gomis:2009dm}
+\bibitem{Gomis:2009dm}
+  J.~Gomis, K.~Kamimura and J.~Lukierski,
+  ``Deformations of Maxwell algebra and their Dynamical Realizations,''
+  JHEP {\bf 0908}, 039 (2009)
+  [arXiv:0906.4464 [hep-th]].
+  %%CITATION = JHEPA,0908,039;%%
+
+  %\cite{Douglas:2001ba}
+\bibitem{Douglas:2001ba}
+  M.~R.~Douglas, N.~A.~Nekrasov,
+  ``Noncommutative field theory,''
+  Rev.\ Mod.\ Phys.\  {\bf 73 } (2001)  977-1029.
+  [hep-th/0106048].
+
+  %\cite{Doplicher:1994tu}
+\bibitem{Doplicher:1994tu}
+  S.~Doplicher, K.~Fredenhagen, J.~E.~Roberts,
+  ``The Quantum structure of space-time at the Planck scale and quantum fields,''
+  Commun.\ Math.\ Phys.\  {\bf 172 } (1995)  187-220.
+  [hep-th/0303037].
+
+%\cite{Bonanos:2009wy}
+\bibitem{Bonanos:2009wy}
+  S.~Bonanos, J.~Gomis, K.~Kamimura, J.~Lukierski,
+ ``Maxwell Superalgebra and Superparticle in Constant Gauge Backgrounds,''
+  Phys.\ Rev.\ Lett.\  {\bf 104}, 090401 (2010).
+  [arXiv:0911.5072 [hep-th]].
+
+%\cite{deAzcarraga:2010sw}
+\bibitem{deAzcarraga:2010sw}
+  J.~A.~de Azcarraga, K.~Kamimura, J.~Lukierski,
+  ``Generalized cosmological term from Maxwell symmetries,''
+  Phys.\ Rev.\  {\bf D83}, 124036 (2011).
+  [arXiv:1012.4402 [hep-th]].
+
+
+
+
+
+
+  %\cite{Soroka:2006aj}
+\bibitem{Soroka:2006aj}
+  D.~V.~Soroka, V.~A.~Soroka,
+  ``Semi-simple extension of the (super)Poincare algebra,''
+  Adv.\ High Energy Phys.\  {\bf 2009 } (2009)  234147.
+  [hep-th/0605251].
+
+  %\cite{Bonanos:2010fw}
+\bibitem{Bonanos:2010fw}
+  S.~Bonanos, J.~Gomis, K.~Kamimura, J.~Lukierski,
+  ``Deformations of Maxwell Superalgebras and Their Applications,''
+  J.\ Math.\ Phys.\  {\bf 51 } (2010)  102301.
+  [arXiv:1005.3714 [hep-th]].
+
+  %\cite{Lukierski:2010dy}
+\bibitem{Lukierski:2010dy}
+  J.~Lukierski,
+  ``Generalized Wigner-Inonu Contractions and Maxwell (Super)Algebras,''
+  Proc.\ Steklov Inst.\ Math.\  {\bf 272} (2011) 1
+  [arXiv:1007.3405 [hep-th]].
+  %%CITATION = PSMMB,272,1;%%
+
+  %\cite{Durka:2011nf}
+\bibitem{Durka:2011nf}
+  R.~Durka, J.~Kowalski-Glikman, M.~Szczachor,
+  ``Gauged AdS-Maxwell algebra and gravity,''
+[arXiv:1107.4728 [hep-th]].
+
+
+
+  %\cite{Hsu:1980zt}
+\bibitem{Hsu:1980zt}
+  J.~P.~Hsu, M.~D.~Xin,
+  ``Incompatibility Of Unitarity And Gauge Symmetry In The Sl(2,c) Yang-mills Field Theory,''
+  Phys.\ Rev.\  {\bf D24 } (1981)  471.
+
+  %\cite{Isham:1971gm}
+\bibitem{Isham:1971gm}
+  C.~J.~Isham, A.~Salam, J.~A.~Strathdee,
+  ``F-dominance of gravity,''
+  Phys.\ Rev.\  {\bf D3 } (1971)  867-873.
+
+  %\cite{Banados:2008fi}
+\bibitem{Banados:2008fi}
+  M.~Banados, A.~Gomberoff, D.~C.~Rodrigues, C.~Skordis,
+  ``A Note on bigravity and dark matter,''
+  Phys.\ Rev.\  {\bf D79 } (2009)  063515.
+  [arXiv:0811.1270 [gr-qc]].
+
+  %\cite{Damour:2002wu}
+\bibitem{Damour:2002wu}
+  T.~Damour, I.~I.~Kogan, A.~Papazoglou,
+  ``Nonlinear bigravity and cosmic acceleration,''
+  Phys.\ Rev.\  {\bf D66 } (2002)  104025.
+  [hep-th/0206044].
+
+  %\cite{Damour:2002ws}
+\bibitem{Damour:2002ws}
+  T.~Damour, I.~I.~Kogan,
+ ``Effective Lagrangians and universality classes of nonlinear bigravity,''
+  Phys.\ Rev.\  {\bf D66 } (2002)  104024.
+  [hep-th/0206042].
+
+
+%\cite{ArkaniHamed:2002sp}
+\bibitem{ArkaniHamed:2002sp}
+  N.~Arkani-Hamed, H.~Georgi, M.~D.~Schwartz,
+  ``Effective field theory for massive gravitons and gravity in theory space,''
+  Annals Phys.\  {\bf 305 } (2003)  96-118.
+  [hep-th/0210184].
+
+  %\cite{Blas:2005yk}
+\bibitem{Blas:2005yk}
+  D.~Blas, C.~Deffayet, J.~Garriga,
+ ``Global structure of bigravity solutions,''
+  Class.\ Quant.\ Grav.\  {\bf 23 } (2006)  1697-1719.
+  [hep-th/0508163].
+
+%\cite{Speziale:2010cf}
+\bibitem{Speziale:2010cf}
+  S.~Speziale,
+  ``Bi-metric theory of gravity from the non-chiral Plebanski action,''
+  Phys.\ Rev.\  {\bf D82 } (2010)  064003.
+  [arXiv:1003.4701 [hep-th]].
+
+%\cite{Clifton:2011jh}
+\bibitem{Clifton:2011jh}
+  T.~Clifton, P.~G.~Ferreira, A.~Padilla, C.~Skordis,
+ ``Modified Gravity and Cosmology,''
+
+  [arXiv:1106.2476 [astro-ph.CO]].
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%\cite{Forgacs:1979zs}
+\bibitem{Forgacs:1979zs}
+  P.~Forgacs, N.~S.~Manton,
+  ``Space-Time Symmetries in Gauge Theories,''
+  Commun.\ Math.\ Phys.\  {\bf 72 } (1980)  15.
+
+%\cite{Jackiw:1979ub}
+\bibitem{Jackiw:1979ub}
+  R.~Jackiw, N.~S.~Manton,
+  ``Symmetries And Conservation Laws In Gauge Theories,''
+  Annals Phys.\  {\bf 127 } (1980)  257.
+
+\end{thebibliography}
+
+
+\end{document}
+
